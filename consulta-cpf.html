@@ -7,6 +7,12 @@
     <meta name="description" content="Aprenda a consultar a situação do seu CPF e descobrir dívidas de forma totalmente gratuita nos órgãos oficiais.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="//static.surfe.pro/js/net.js"></script>
+    <style>
+        /* Estilo limpo para os anúncios */
+        .ad-clean { text-align: center; display: flex; align-items: center; justify-content: center; margin: 25px 0; min-height: 90px; overflow: hidden; }
+        html { scroll-behavior: smooth; }
+    </style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans">
 
@@ -17,9 +23,10 @@
         </div>
     </header>
 
-    <div class="container mx-auto px-4 mt-4">
-        <div class="bg-gray-200 border-2 dashed border-gray-400 p-4 text-center text-gray-500 rounded">
-            Espaço para Anúncio (Banner Horizontal)
+    <div class="container mx-auto px-4">
+        <div class="ad-clean" id="ad-topo">
+            <ins class="surfe-be" data-sid="420510"></ins> 
+            <script>(adsurfebe = window.adsurfebe || []).push({});</script>
         </div>
     </div>
 
@@ -42,8 +49,9 @@
                 <a href="https://www.serasa.com.br" target="_blank" class="inline-block bg-blue-600 text-white font-bold py-2 px-6 rounded hover:bg-blue-700 transition">Acessar Serasa Oficial</a>
             </div>
 
-            <div class="my-8 bg-gray-100 p-4 text-center text-gray-400 rounded italic">
-                Anúncio Relacionado (Ex: Cartão de Crédito)
+            <div class="ad-clean" id="ad-meio">
+                <ins class="surfe-be" data-sid="420510"></ins> 
+                <script>(adsurfebe = window.adsurfebe || []).push({});</script>
             </div>
 
             <div class="mb-10 border-l-4 border-green-500 pl-4">
@@ -88,5 +96,26 @@
         <p class="text-sm">&copy; 2026 Burocracia Zero - O conteúdo deste site é educativo.</p>
     </footer>
 
+    <script>
+        function refreshAds() {
+            const slots = document.querySelectorAll('.ad-clean');
+            slots.forEach(slot => {
+                const currentContent = slot.innerHTML;
+                slot.innerHTML = ""; 
+                setTimeout(() => {
+                    slot.innerHTML = currentContent;
+                    const scripts = slot.querySelectorAll("script");
+                    scripts.forEach(oldScript => {
+                        const newScript = document.createElement("script");
+                        Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+                        newScript.appendChild(document.createTextNode(oldScript.innerHTML));
+                        oldScript.parentNode.replaceChild(newScript, oldScript);
+                    });
+                }, 200);
+            });
+        }
+        // Refresh a cada 45 segundos para aumentar ganhos
+        setInterval(refreshAds, 45000);
+    </script>
 </body>
 </html>
