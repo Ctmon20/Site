@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <script src="//static.surfe.pro/js/net.js"></script>
     <style>
-        .ad-slot { background: #f3f4f6; border: 2px dashed #d1d5db; text-align: center; min-height: 120px; display: flex; align-items: center; justify-content: center; margin: 20px 0; color: #9ca3af; overflow: hidden; }
+        /* Ajuste para esconder o container e mostrar apenas o anúncio */
+        .ad-clean { text-align: center; display: flex; align-items: center; justify-content: center; margin: 30px 0; min-height: 90px; }
         html { scroll-behavior: smooth; }
     </style>
 </head>
@@ -40,12 +41,9 @@
     </section>
 
     <div class="container mx-auto px-4">
-        <div class="ad-slot" id="ad-topo">
-            <div class="w-full">
-                <p class="text-[10px] text-gray-400 mb-1 uppercase tracking-widest">Publicidade</p>
-                <ins class="surfe-be" data-sid="420510"></ins> 
-                <script>(adsurfebe = window.adsurfebe || []).push({});</script>
-            </div>
+        <div class="ad-clean" id="ad-topo">
+            <ins class="surfe-be" data-sid="420510"></ins> 
+            <script>(adsurfebe = window.adsurfebe || []).push({});</script>
         </div>
     </div>
 
@@ -77,12 +75,9 @@
     </section>
 
     <div class="container mx-auto px-4">
-        <div class="ad-slot" id="ad-meio">
-            <div class="w-full">
-                <p class="text-[10px] text-gray-400 mb-1 uppercase tracking-widest">Recomendado</p>
-                <ins class="surfe-be" data-sid="420510"></ins> 
-                <script>(adsurfebe = window.adsurfebe || []).push({});</script>
-            </div>
+        <div class="ad-clean" id="ad-meio">
+            <ins class="surfe-be" data-sid="420510"></ins> 
+            <script>(adsurfebe = window.adsurfebe || []).push({});</script>
         </div>
     </div>
 
@@ -107,16 +102,16 @@
     <script>
         function refreshAds() {
             console.log("Atualizando anúncios Surfe.pro...");
-            const slots = document.querySelectorAll('.ad-slot');
+            // Agora buscando pela classe ad-clean
+            const slots = document.querySelectorAll('.ad-clean');
             
             slots.forEach(slot => {
                 const currentContent = slot.innerHTML;
-                slot.innerHTML = ""; // Limpa para resetar o frame
+                slot.innerHTML = ""; 
                 
                 setTimeout(() => {
                     slot.innerHTML = currentContent;
                     
-                    // Re-ativa os scripts da Surfe.pro dentro do slot
                     const scripts = slot.querySelectorAll("script");
                     scripts.forEach(oldScript => {
                         const newScript = document.createElement("script");
@@ -127,8 +122,6 @@
                 }, 200);
             });
         }
-
-        // Refresh a cada 45 segundos para rotatividade
         setInterval(refreshAds, 45000);
     </script>
 </body>
