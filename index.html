@@ -4,12 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Burocracia Zero | Consultas e Serviços Gratuitos 2026</title>
+    
+    <meta name="google-site-verification" content="FMI36ITp2pFx2F_bQ2PueUcH6kyx6bWBSxKSI4DStXs" />
+
     <meta name="description" content="Acesse serviços de utilidade pública, consultas de CPF, dívidas e direitos do cidadão de forma gratuita e rápida.">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <script src="//static.surfe.pro/js/net.js"></script>
     <style>
-        /* Ajuste para esconder o container e mostrar apenas o anúncio */
+        /* Estilo limpo: remove o retângulo cinza e as bordas */
         .ad-clean { text-align: center; display: flex; align-items: center; justify-content: center; margin: 30px 0; min-height: 90px; }
         html { scroll-behavior: smooth; }
     </style>
@@ -101,8 +104,7 @@
 
     <script>
         function refreshAds() {
-            console.log("Atualizando anúncios Surfe.pro...");
-            // Agora buscando pela classe ad-clean
+            // Atualizado para a nova classe ad-clean
             const slots = document.querySelectorAll('.ad-clean');
             
             slots.forEach(slot => {
@@ -111,7 +113,6 @@
                 
                 setTimeout(() => {
                     slot.innerHTML = currentContent;
-                    
                     const scripts = slot.querySelectorAll("script");
                     scripts.forEach(oldScript => {
                         const newScript = document.createElement("script");
